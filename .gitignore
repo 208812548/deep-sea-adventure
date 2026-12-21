@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.idea/
+.DS_Store
+# 根目录 3d/ 是 public/3d/great_white_shark.glb 的重复副本(各72MB)，只保留 public 下那份供构建使用
+/3d/

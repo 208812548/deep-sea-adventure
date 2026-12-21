@@ -1,0 +1,320 @@
+/* 导航栏 - 深海探秘主题设计 */
+.navigation {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2.5rem;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 22, 40, 0.98) 0%,
+    rgba(6, 15, 28, 0.96) 100%
+  );
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(79, 209, 197, 0.15);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.3),
+    0 0 40px rgba(79, 209, 197, 0.05);
+  z-index: 1000;
+}
+
+/* Brand Section - Logo & Title */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  position: relative;
+}
+
+.nav-logo {
+  color: var(--color-primary);
+  filter: drop-shadow(0 0 8px rgba(79, 209, 197, 0.4));
+  animation: gentle-pulse 3s ease-in-out infinite;
+  transition: all 0.3s ease;
+}
+
+.nav-brand:hover .nav-logo {
+  filter: drop-shadow(0 0 12px rgba(79, 209, 197, 0.6));
+  transform: translateY(-1px);
+}
+
+.nav-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: 0.5px;
+  text-shadow:
+    0 0 20px rgba(79, 209, 197, 0.3),
+    0 2px 4px rgba(0, 0, 0, 0.4);
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary) 0%,
+    rgba(79, 209, 197, 0.8) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Navigation Items Container */
+.nav-items {
+  display: flex;
+  list-style: none;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+}
+
+/* Individual Navigation Item */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 12px;
+  background: rgba(20, 40, 60, 0.4);
+  border: 1px solid rgba(79, 209, 197, 0.1);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* Bioluminescent glow effect on hover */
+.nav-item::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(79, 209, 197, 0.2) 0%,
+    transparent 70%
+  );
+  transform: translate(-50%, -50%);
+  transition: all 0.5s ease;
+  pointer-events: none;
+}
+
+.nav-item:hover::before {
+  width: 200px;
+  height: 200px;
+}
+
+.nav-item:hover {
+  background: rgba(30, 50, 70, 0.6);
+  border-color: rgba(79, 209, 197, 0.4);
+  box-shadow:
+    0 4px 16px rgba(79, 209, 197, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.nav-item:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.nav-item.active {
+  background: linear-gradient(
+    135deg,
+    rgba(79, 209, 197, 0.2) 0%,
+    rgba(79, 209, 197, 0.1) 100%
+  );
+  border-color: rgba(79, 209, 197, 0.5);
+  box-shadow:
+    0 0 20px rgba(79, 209, 197, 0.2),
+    inset 0 1px 0 rgba(79, 209, 197, 0.3);
+}
+
+/* Navigation Icon Styling */
+.nav-icon {
+  color: rgba(79, 209, 197, 0.6);
+  transition: all 0.3s ease;
+  filter: drop-shadow(0 0 4px rgba(79, 209, 197, 0.2));
+  flex-shrink: 0;
+}
+
+.nav-item:hover .nav-icon,
+.nav-item.active .nav-icon {
+  color: var(--color-primary);
+  filter: drop-shadow(0 0 8px rgba(79, 209, 197, 0.5));
+  transform: scale(1.1);
+}
+
+/* Navigation Item Text */
+.nav-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+
+.nav-item:hover .nav-name,
+.nav-item.active .nav-name {
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 0 10px rgba(79, 209, 197, 0.3);
+}
+
+/* Discovery Badge */
+.nav-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    135deg,
+    var(--color-achievement) 0%,
+    #ffaa00 100%
+  );
+  color: var(--depth-hadal);
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  padding: 0 6px;
+  box-shadow:
+    0 2px 8px rgba(255, 193, 7, 0.4),
+    0 0 12px rgba(255, 193, 7, 0.3);
+  animation: badge-pulse 2s ease-in-out infinite;
+}
+
+/* Stats Section */
+.nav-stats {
+  display: flex;
+  gap: 1rem;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.625rem 1.125rem;
+  background: rgba(20, 40, 60, 0.5);
+  border: 1px solid rgba(79, 209, 197, 0.25);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.stat-item:hover {
+  background: rgba(30, 50, 70, 0.6);
+  border-color: rgba(79, 209, 197, 0.4);
+  box-shadow:
+    0 4px 12px rgba(79, 209, 197, 0.15),
+    0 0 20px rgba(79, 209, 197, 0.1);
+  transform: translateY(-1px);
+}
+
+.stat-icon {
+  color: rgba(79, 209, 197, 0.7);
+  filter: drop-shadow(0 0 4px rgba(79, 209, 197, 0.3));
+  flex-shrink: 0;
+}
+
+.stat-value {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-shadow: 0 0 10px rgba(79, 209, 197, 0.4);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.3px;
+}
+
+/* Animations */
+@keyframes gentle-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes badge-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow:
+      0 2px 8px rgba(255, 193, 7, 0.4),
+      0 0 12px rgba(255, 193, 7, 0.3);
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow:
+      0 2px 12px rgba(255, 193, 7, 0.6),
+      0 0 20px rgba(255, 193, 7, 0.5);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .navigation {
+    padding: 0.875rem 1.5rem;
+  }
+
+  .nav-title {
+    font-size: 1.375rem;
+  }
+
+  .nav-name {
+    display: none;
+  }
+
+  .nav-item {
+    padding: 0.75rem 1rem;
+  }
+
+  .nav-icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .navigation {
+    padding: 0.75rem 1rem;
+  }
+
+  .nav-title {
+    display: none;
+  }
+
+  .nav-stats {
+    display: none;
+  }
+
+  .nav-item {
+    padding: 0.625rem 0.875rem;
+  }
+
+  .nav-logo {
+    width: 28px;
+    height: 28px;
+  }
+
+  .nav-badge {
+    top: -4px;
+    right: -4px;
+    min-width: 18px;
+    height: 18px;
+    font-size: 0.7rem;
+  }
+}
